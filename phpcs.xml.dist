@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<ruleset name="security">
+    <description>
+        PSR-12, with the allowances DokuWiki's own ruleset (_test/phpcs.xml) makes
+        for its plugin conventions. Run from this folder:
+        ../../../_test/vendor/bin/phpcs   (phpcbf to fix)
+    </description>
+
+    <arg name="colors"/>
+    <arg value="sp"/>
+    <arg name="extensions" value="php"/>
+
+    <file>.</file>
+
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/lang/*/lang.php</exclude-pattern>
+    <exclude-pattern>*/lang/*/settings.php</exclude-pattern>
+
+    <rule ref="PSR12">
+        <!-- DokuWiki's single-line guard pattern: if (!$x) return; -->
+        <exclude name="Generic.ControlStructures.InlineControlStructure.NotAllowed"/>
+        <!-- DokuWiki's plugin classes (action_plugin_x, ...) have no namespace -->
+        <exclude name="PSR1.Classes.ClassDeclaration.MissingNamespace"/>
+    </rule>
+
+    <!-- DokuWiki names plugin classes {type}_plugin_{security}[_{component}] -->
+    <rule ref="Squiz.Classes.ValidClassName.NotCamelCaps">
+        <exclude-pattern>*/lib/plugins/*/action/*.php</exclude-pattern>
+        <exclude-pattern>*/lib/plugins/*/admin.php</exclude-pattern>
+        <exclude-pattern>*/lib/plugins/*/admin/*.php</exclude-pattern>
+        <exclude-pattern>*/lib/plugins/*/cli.php</exclude-pattern>
+        <exclude-pattern>*/lib/plugins/*/helper.php</exclude-pattern>
+    </rule>
+</ruleset>

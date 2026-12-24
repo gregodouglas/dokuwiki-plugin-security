@@ -1,0 +1,14 @@
+# Left out of the archives people install from; a git clone has everything
+_jstest export-ignore
+_test export-ignore
+.editorconfig export-ignore
+.gitignore export-ignore
+.prettierignore export-ignore
+.prettierrc.json export-ignore
+eslint.config.mjs export-ignore
+package-lock.json export-ignore
+package.json export-ignore
+phpcs.xml.dist export-ignore
+phpstan.neon.dist export-ignore
+stylelint.config.mjs export-ignore
+.gitattributes export-ignore

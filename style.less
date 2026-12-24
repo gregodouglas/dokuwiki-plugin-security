@@ -1,0 +1,229 @@
+.plugin_security {
+    form.audit_filter {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5em 1em;
+        align-items: flex-end;
+        margin-bottom: 1em;
+        label {
+            display: flex;
+            flex-direction: column;
+            font-size: 90%;
+        }
+    }
+
+    /* the audit log: a plain table that fits any template (no inline code, standard colours) */
+    table.audit {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 90%;
+        line-height: 1.35;
+
+        th,
+        td {
+            text-align: left;
+            vertical-align: top;
+            padding: 0.55em 0.7em;
+            border: 0;
+            border-bottom: 1px solid __border__;
+        }
+        th {
+            font-weight: bold;
+            white-space: nowrap;
+            border-bottom-width: 2px;
+        }
+        tbody tr:hover td {
+            background: __background_alt__;
+        }
+
+        /* failures stand out at a glance */
+        tr.result_failure td:first-child {
+            box-shadow: inset 3px 0 0 #c9302c;
+        }
+
+        td.time {
+            white-space: nowrap;
+            .date,
+            .clock {
+                display: block;
+            }
+            .clock {
+                color: __text_alt__;
+                font-variant-numeric: tabular-nums;
+            }
+        }
+
+        td.event {
+            min-width: 11em;
+            .label {
+                font-weight: bold;
+            }
+            .id {
+                display: block;
+                margin-top: 0.15em;
+                font-family: monospace;
+                font-size: 85%;
+                color: __text_alt__;
+            }
+        }
+
+        td.who {
+            .user,
+            .via {
+                display: block;
+            }
+            .via,
+            .none {
+                color: __text_alt__;
+            }
+        }
+
+        td.ip {
+            font-variant-numeric: tabular-nums;
+            min-width: 8.5em; /* an IPv4 address stays on one line */
+            max-width: 12em;
+            overflow-wrap: anywhere; /* long IPv6 addresses wrap */
+        }
+
+        td.detail {
+            width: 45%;
+            overflow-wrap: anywhere;
+
+            dl {
+                display: grid;
+                grid-template-columns: max-content 1fr;
+                gap: 0.15em 0.8em;
+                margin: 0;
+            }
+            /* templates space out dl/ul for prose; here they're data (beats ID-scoped template rules) */
+            dt,
+            dd,
+            ul,
+            li {
+                margin-top: 0 !important;
+                margin-bottom: 0 !important;
+            }
+            dt {
+                color: __text_alt__;
+            }
+            dd {
+                margin-left: 0;
+            }
+            /* nested details (e.g. a summary's added/removed lines): label above, value indented */
+            dd dl {
+                display: block;
+                dt {
+                    font-size: 90%;
+                }
+                dd {
+                    margin: 0 0 0.2em 0.6em;
+                }
+            }
+            ul {
+                margin: 0;
+                padding-left: 1.1em;
+            }
+            li {
+                margin: 0;
+            }
+        }
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 0 0.45em;
+        border-radius: 3px;
+        font-size: 85%;
+        font-weight: normal;
+        white-space: nowrap;
+        vertical-align: 0.05em;
+    }
+    tr.result_success .badge {
+        background: #dff0d8;
+        color: #2b542c;
+    }
+    tr.result_failure .badge {
+        background: #f2dede;
+        color: #843534;
+    }
+    tr.result_info .badge {
+        background: #e8eef4;
+        color: #31506b;
+    }
+
+    p.pager {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    section.group {
+        margin-bottom: 2em;
+    }
+    table.check {
+        width: 100%;
+        // stylelint-disable-next-line no-descending-specificity -- table.check, not the rows of table.audit
+        td {
+            vertical-align: top;
+        }
+        .note {
+            font-size: 90%;
+            opacity: 0.75;
+            margin-top: 0.25em;
+        }
+        code {
+            overflow-wrap: anywhere;
+        } // = the deprecated word-break: break-word
+        .probe {
+            font-size: 85%;
+            opacity: 0.7;
+        }
+    }
+    tr.status_warn .badge {
+        background: #fcf8e3;
+        color: #6b4f09;
+    }
+    tr.status_error .badge {
+        background: #f2dede;
+        color: #843534;
+    }
+    tr.status_ok .badge {
+        background: #dff0d8;
+        color: #2b542c;
+    }
+    tr.status_info .badge {
+        background: #e8eef4;
+        color: #31506b;
+    }
+    form.apply {
+        margin: 0;
+        button {
+            margin: 0;
+        }
+    }
+
+    table.acl_matrix {
+        font-size: 90%;
+        td.level {
+            text-align: center;
+            white-space: nowrap;
+        }
+        td.level_none {
+            opacity: 0.45;
+        }
+        td.level_edit,
+        td.level_create {
+            background: #fcf8e3;
+        }
+        td.level_upload,
+        td.level_delete {
+            background: #fbe9d0;
+        }
+        td.level_admin {
+            background: #f2dede;
+        }
+    }
+}
+
+p.plugin_security_tokeninfo {
+    font-size: 90%;
+}

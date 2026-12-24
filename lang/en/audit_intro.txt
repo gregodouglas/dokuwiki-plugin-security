@@ -1,0 +1,1 @@
+Security-relevant events: logins (password, Cloudflare Access, API token) and logouts, account and password changes, admin changes, deletions, uploads, refused access, and changes to the configuration, ACL, user and plugin files, also when made outside the wiki. Days are UTC. Passwords and secrets are never recorded.

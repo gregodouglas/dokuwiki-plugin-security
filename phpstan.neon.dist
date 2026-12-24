@@ -1,0 +1,28 @@
+# PHPStan for this repo. Run from this folder:
+#   ../../../_test/vendor/bin/phpstan analyse
+# DokuWiki core is scanned for symbols, not analysed.
+parameters:
+    level: 8
+    paths:
+        - .
+    excludePaths:
+        - node_modules (?)
+        - lang (?)
+    scanDirectories:
+        - ../../../inc
+        - ../../../lib/plugins
+        - ../../../_test/core
+    bootstrapFiles:
+        - ../../../vendor/autoload.php
+    # the patterns below don't all occur in every repo
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        # DokuWiki globals, set in inc/init.php
+        -
+            message: '#Variable \$(conf|lang|INPUT|ID|ACT|INFO|REV|DATE_AT|IMG|ERROR|auth|USERINFO|EVENT_HANDLER) might not be defined#'
+        # DokuWiki constants, defined at runtime in inc/init.php
+        -
+            message: '#Constant (DOKU_INC|DOKU_CONF|DOKU_PLUGIN|DOKU_TPL|DOKU_REL|DOKU_URL|DOKU_BASE|DOKU_UNITTEST|TMP_DIR|AUTH_[A-Z]+|MSG_[A-Z_]+) not found#'
+        # core's docblocks still name legacy class aliases (e.g. plugin_getRequestAdminPlugin(): Doku_Plugin_Admin)
+        -
+            message: '#unknown class (Doku_Plugin_Admin|DokuWiki_Admin_Plugin|DokuWiki_Action_Plugin|DokuWiki_Plugin)#'

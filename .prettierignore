@@ -1,0 +1,9 @@
+# PHP is formatted by phpcbf (PSR-12), not Prettier
+*.php
+# templates are PHP inside HTML
+*.html
+node_modules/
+package-lock.json
+fonts/
+lang/
+LICENSE

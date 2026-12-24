@@ -1,0 +1,7 @@
+base   security
+author Gregory Douglas
+email  192821+gregodouglas@users.noreply.github.com
+date   2026-12-23
+name   Security
+desc   Audit log of logins and changes, a security check with one-click fixes, access review, failed-login throttling, API token expiry, alerts and a core file integrity check
+url    https://github.com/gregodouglas/dokuwiki-plugin-security
